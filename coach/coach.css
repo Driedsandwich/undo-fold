@@ -1,0 +1,22 @@
+:root {
+  color-scheme: dark;
+  background: #292027;
+  color: #f9f2ed;
+  font-family: system-ui, sans-serif;
+}
+main { width: min(48rem, calc(100% - 2rem)); margin: 3rem auto; }
+section { margin-top: 2rem; }
+code { color: #ffaacd; overflow-wrap: anywhere; }
+dt { margin-top: .7rem; }
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #292027;
+  --ns-fg: #f9f2ed;
+  --ns-primary: #453540;
+  --ns-accent: #453540;
+  --ns-msgbg: #453540;
+  --ns-panelbg: #453540;
+  --ns-border: #c4b6c1;
+  --ns-muted: #e3d8dd;
+}
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 35rem; }

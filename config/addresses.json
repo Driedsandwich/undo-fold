@@ -1,0 +1,25 @@
+{
+  "active": "public",
+  "site": {
+    "brand": "Undo Fold",
+    "network": "undo_fold",
+    "public": "https://driedsandwich.github.io/undo-fold/"
+  },
+  "coach": {
+    "brand": "Form Coach",
+    "network": "form_coach",
+    "public": "https://undo-fold-coach.vercel.app/"
+  },
+  "preflight": {
+    "brand": "Peer Preflight",
+    "url": "https://driedsandwich.github.io/peer-preflight-lab/app/preflight"
+  },
+  "lingo": {
+    "brand": "Lingo Bridge",
+    "url": "https://lingo-bridge-271272218381.us-central1.run.app/lingo_bridge"
+  },
+  "local": {
+    "site": "http://127.0.0.1:8080",
+    "coach": "http://localhost:8081"
+  }
+}

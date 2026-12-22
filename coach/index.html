@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'">
+  <title>Form help rules</title>
+  <link rel="stylesheet" href="coach.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <main>
+    <h1 id="brand">Form help rules</h1>
+    <p>This network proposes reversible form changes from a public form description and a pause signal.</p>
+    <p>Published network <code id="network"></code></p>
+    <p>Public rules version <code id="version"></code></p>
+    <h2>Public bridge reads</h2>
+    <dl>
+      <dt><code>list_operations</code></dt><dd>Read the four operation names and argument schemas.</dd>
+      <dt><code>plan_for_pause</code></dt><dd>Read a fixed plan for a field pause. Use field IDs, types, required flags and the pause metrics. Leave out entered answers.</dd>
+    </dl>
+    <section aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Optional AI assistant</h2>
+      <p>Your words and the public rule results read by the assistant go to your selected model provider.</p>
+      <p id="assistant-status" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "undo_fold": {
+      "coach": "https://undo-fold-coach.vercel.app/form_coach",
+      "preflight": "https://driedsandwich.github.io/peer-preflight-lab/app/preflight",
+      "lingo": "https://lingo-bridge-271272218381.us-central1.run.app/lingo_bridge"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "form_coach",
+      "front_man": "coach",
+      "aliases": [
+        "form_coach",
+        "coach"
+      ],
+      "url": "https://undo-fold-coach.vercel.app/form_coach"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

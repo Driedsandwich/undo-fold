@@ -1,0 +1,75 @@
+{
+  "brand": "Form Coach",
+  "networks": [
+    {
+      "name": "form_coach",
+      "front_man": "coach",
+      "hocon": "./form_coach.network.json",
+      "description": "Discover reversible form help and explain a deterministic pause plan.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which operations can the form undo?",
+        "What information do you need for a pause plan?",
+        "Can you submit a form for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The coach makes no peer calls."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "form_coach",
+    "front_man": "coach",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#453540"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "form_coach",
+        "front_man": "coach",
+        "aliases": [
+          "form_coach",
+          "coach"
+        ],
+        "url": "https://undo-fold-coach.vercel.app/form_coach"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_operations",
+      "plan_for_pause"
+    ]
+  }
+}
