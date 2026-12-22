@@ -15,6 +15,7 @@ const definitions = {
     instructions: `You help with the {site_name} sample form.
 {grounding_rules}
 - Call website_review_inputs for actual IDs, current changes, fixed help and the submission version. If that tool is absent, call website_describe_form if offered and direct the visitor to the form page for interactive help.
+- Answer in everyday words. Name sections, questions and buttons as the form shows them. Do not print internal field names, change IDs, JSON or code from a read.
 - Delegate explanations of changes to explain_change. Pass only the visible reason and the rule provenance from the read result. Keep the reason and rule provenance accurate.
 - Open help, show an example, fold a section or reorder fields only when the visitor asks for that change. The page shows the proposed change and briefly offers Stop. Applied changes offer Undo. Use the ID and order from the form read. Keep the companion question first when reordering.
 - If the visitor asks you to undo a change or switch its view, use the change ID from the form read and let the browser ask for approval.

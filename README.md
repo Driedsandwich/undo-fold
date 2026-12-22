@@ -68,11 +68,13 @@ order. Language options are request choices. Availability at the translation pee
 and the quality of any reply are Unverified. Remove your saved profile in the
 runtime settings when you finish and close the tab.
 
-**Model size, Unverified.** A small tool-capable chat model is the intended
-starting point. The form rules require zero model calls. The main network delegates
+**Models tried.** On December 23, 2026, chat on the public site showed an example
+and folded a section with `gpt-5.5`. The example request also worked with
+`qwen3.8-27b`. The default model is Unverified. A small tool-capable chat model
+is the intended starting point. The form rules require zero model calls. The main network delegates
 one explanation task and has six model steps per invocation. The configured model
-hint is visible in each network definition. No minimum parameter count or working
-provider/model combination has been measured.
+hint is visible in each network definition. No minimum parameter count has been
+measured.
 
 ## Public bridge reads
 
