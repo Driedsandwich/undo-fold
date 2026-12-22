@@ -68,6 +68,8 @@ order. Language options are request choices. Availability at the translation pee
 and the quality of any reply are Unverified. Remove your saved profile in the
 runtime settings when you finish and close the tab.
 
+**Which model.** Chat needs a model that can call tools. `gpt-5.5` worked on the public page on December 23, 2026. OpenAI refused `gpt-6-luna` and `gpt-5.6-luna` in our tests: their default reasoning setting does not accept tools through Chat Completions, which this runtime uses. The organizer's default model was not tested.
+
 **Models tried.** On December 23, 2026, chat on the public site showed an example
 and folded a section with `gpt-5.5`. The example request also worked with
 `qwen3.8-27b`. The default model is Unverified. A small tool-capable chat model
