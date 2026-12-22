@@ -1,0 +1,88 @@
+{
+  "brand": "Undo Fold",
+  "networks": [
+    {
+      "name": "undo_fold",
+      "front_man": "guide",
+      "hocon": "./undo_fold.network.json",
+      "description": "Get help with the workshop form or ask about a change you can undo.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Why did the payment section fold?",
+        "Show an example of a companion.",
+        "Show the sample confirmation.",
+        "Can you enroll me in a real workshop?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "page_allowed_origins": [
+      "https://undo-fold-coach.vercel.app",
+      "https://driedsandwich.github.io",
+      "https://lingo-bridge-271272218381.us-central1.run.app"
+    ],
+    "note": "The page handles consent and exact destination checks. Agent tools have no direct outbound access."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "undo_fold",
+    "front_man": "guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#453540"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "undo_fold",
+        "front_man": "guide",
+        "aliases": [
+          "undo_fold",
+          "guide"
+        ],
+        "url": "https://driedsandwich.github.io/undo-fold/undo_fold"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "set_help",
+      "offer_example",
+      "collapse_section",
+      "reorder_fields",
+      "undo_change",
+      "show_original",
+      "review_inputs",
+      "preview_confirmation",
+      "describe_form"
+    ]
+  }
+}

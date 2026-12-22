@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "undo_fold"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

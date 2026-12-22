@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "undo_fold",
+      "front_man": "guide",
+      "aliases": [
+        "undo_fold",
+        "guide"
+      ],
+      "url": "https://driedsandwich.github.io/undo-fold/undo_fold"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

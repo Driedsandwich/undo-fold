@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Undo Fold is a sample workshop form that offers reversible help when you pause.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https: http://localhost:* http://127.0.0.1:*; img-src 'self' data:; worker-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Undo Fold · Community workshop sign-up</title>
+  <link rel="stylesheet" href="palettes/palette_Basting_Thread.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <span class="wordmark"><span class="wordmark-icon" aria-hidden="true"><i></i><i></i><i></i></span><span id="brand">Undo Fold</span></span>
+      <span class="masthead-description">A form that adapts when you pause</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="title-line">
+      <h1>Riverside Community Workshop <span>— Spring term sign-up</span></h1>
+    </div>
+
+    <div class="form-toolbar">
+      <div class="steps" aria-label="Earlier form sections" role="group">
+        <span class="steps-label">Earlier sections</span>
+        <button class="step" id="about-toggle" type="button" aria-expanded="false" aria-controls="about-panel">
+          <span class="step-icon" aria-hidden="true"></span>About you
+        </button>
+        <span class="step-connector" aria-hidden="true"></span>
+        <button class="step" id="course-toggle" type="button" aria-expanded="false" aria-controls="course-panel">
+          <span class="step-icon" aria-hidden="true"></span>Course choice
+        </button>
+      </div>
+      <div class="toolbar-end">
+      <span class="shared-line"><strong id="ledger-zero-top">0 entered values shared</strong> with peers by the form</span>
+      <button class="adaptive-toggle" id="adaptive-toggle" type="button" role="switch" aria-checked="true" aria-label="Adaptive help">
+        Adaptive help: <strong id="adaptive-state">On</strong><span class="switch-track" aria-hidden="true"></span>
+      </button>
+      </div>
+    </div>
+
+    <section class="intro" aria-label="Getting started">
+      <div class="intro-instructions">
+        <p class="intro-copy"><strong class="intro-start">Start here:</strong> select <strong>Try the pause demo</strong> to simulate an 8-second pause and watch the form change. <strong class="intro-promise">Free. This demo sends nothing.</strong> No model runs and your answers stay here. The form is pre-filled; change anything you like.</p>
+        <button class="button button-primary demo-button" id="try-pause" type="button"><span class="pause-icon" aria-hidden="true"></span>Try the pause demo</button>
+      </div>
+      <div class="live-controls">
+        <label><input id="live-coach" type="checkbox"> Use the live coach on my next pause</label>
+        <p>Optional; Peer Preflight and the coach each ask first. The coach receives the form&rsquo;s structure and pause timing, never your answers. Free unless you add your own model key (a private code from an AI provider). <button class="text-link" id="open-words" type="button">See exactly what is sent</button> &middot; <button class="text-link" id="open-words-list" type="button">Words used here</button></p>
+      </div>
+    </section>
+
+    <form id="signup" aria-label="Spring workshop sign-up" novalidate>
+      <section class="panel early-panel" id="about-panel" aria-labelledby="about-heading" hidden>
+        <h2 class="section-heading" id="about-heading">About you</h2>
+        <div class="panel-body">
+          <div class="input-row">
+            <label for="attendee_name">Your name <span class="required">(required)</span></label>
+            <div class="field-control"><input id="attendee_name" type="text" required></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel early-panel" id="course-panel" aria-labelledby="course-heading" hidden>
+        <h2 class="section-heading" id="course-heading">Course choice</h2>
+        <div class="panel-body">
+          <div class="input-row">
+            <label for="course">Course <span class="required">(required)</span></label>
+            <div class="field-control">
+              <select id="course" required>
+                <option value="">Choose a course</option>
+                <option>Bookbinding basics</option>
+                <option>Hand sewing basics</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="companion-heading">
+        <h2 class="section-heading" id="companion-heading"><button class="section-toggle" id="companion-toggle" type="button" aria-expanded="true" aria-controls="companion-panel">Companion<span class="chevron" aria-hidden="true"></span></button></h2>
+        <div class="panel-body companion-body" id="companion-panel">
+          <fieldset class="companion-question" id="companion-question" aria-describedby="pause-hint">
+            <legend>Bringing a companion?</legend>
+            <div class="choices">
+              <label class="choice"><input id="companion-yes" type="radio" name="companion-choice" value="Yes" required><span>Yes</span></label>
+              <label class="choice"><input id="companion-no" type="radio" name="companion-choice" value="No"><span>No</span></label>
+            </div>
+          </fieldset>
+          <p class="pause-hint" id="pause-hint">Or leave focus on this question for 8 seconds to try it yourself.</p>
+          <p class="example" id="companion-example" hidden><strong>Example:</strong> A friend or carer who attends with you. Companions join free.</p>
+          <div id="example-note"></div>
+          <div id="moved-fields"></div>
+          <div id="move-note"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="accessibility-heading">
+        <h2 class="section-heading" id="accessibility-heading"><button class="section-toggle" id="accessibility-toggle" type="button" aria-expanded="false" aria-controls="accessibility-panel">Accessibility needs<span class="chevron" aria-hidden="true"></span></button></h2>
+        <div class="panel-body" id="accessibility-panel" hidden>
+          <div class="input-row">
+            <label for="accessibility_needs">Access needs <span class="required">(optional)</span></label>
+            <textarea id="accessibility_needs" rows="3"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel payment" aria-labelledby="payment-heading">
+        <h2 class="section-heading" id="payment-heading"><button class="section-toggle" id="payment-toggle" type="button" aria-expanded="true" aria-controls="payment-panel"><span>Payment method at the venue</span><span class="payment-summary" id="payment-summary" hidden>Pay at the venue</span><span class="chevron" aria-hidden="true"></span></button></h2>
+        <div class="panel-body" id="payment-panel">
+          <div class="input-row">
+            <label for="payment_method">Method <span class="required">(required)</span></label>
+            <div class="field-control">
+              <select id="payment_method" required>
+                <option value="">Choose a payment method</option>
+                <option>Card at the venue</option>
+                <option>Cash at the venue</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="payment-note"></div>
+      </section>
+
+      <section class="panel" id="original-companion-panel" aria-labelledby="original-companion-heading">
+        <h2 class="section-heading" id="original-companion-heading">Companion details</h2>
+        <div class="panel-body" id="original-fields">
+          <div class="companion-fields" id="companion-fields">
+            <div class="input-row">
+              <label for="companion_name">Companion name <span class="required">(required)</span></label>
+              <div class="field-control"><input id="companion_name" type="text" required></div>
+            </div>
+            <div class="input-row">
+              <label for="age_group">Age group <span class="required">(required)</span></label>
+              <div class="field-control">
+                <select id="age_group" required>
+                  <option value="">Choose an age group</option>
+                  <option>Adult</option>
+                  <option>Under 18</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="review-heading">
+        <h2 class="section-heading" id="review-heading">Review</h2>
+        <div class="panel-body review-body">
+          <button class="button button-primary review-button" id="review-button" type="button" aria-expanded="false" aria-controls="review-panel">Review all inputs<span aria-hidden="true">→</span></button>
+          <section class="review-panel" id="review-panel" aria-labelledby="review-title" hidden>
+            <h3 id="review-title" tabindex="-1">Check your inputs</h3>
+            <dl class="review-list" id="review-list"></dl>
+            <p id="review-message"></p>
+            <button class="button button-primary" id="submit-button" type="button">Submit</button>
+            <p class="submit-result" id="submit-result" tabindex="-1" hidden>Nothing was submitted. This page does not send the form anywhere.</p>
+          </section>
+        </div>
+      </section>
+    </form>
+
+    <section class="ledger" aria-labelledby="ledger-heading">
+
+      <h2 id="ledger-heading" tabindex="-1">Data shared</h2>
+      <p><strong id="ledger-zero">0 entered values shared</strong> with peer networks by the form. Anything you type into the assistant goes to your selected model provider (see Optional AI assistant below).</p>
+      <p id="ledger-preview"></p>
+      <p id="ledger-empty">No peer requests sent in this visit.</p>
+      <ul id="ledger-entries" hidden></ul>
+      <p><strong>Peer check:</strong> <span id="peer-check">None yet</span></p>
+      <p>Callable pattern <code id="coach-address"></code></p>
+      <p id="rules-copy"></p>
+      <p id="translation-preview">Translation, in this order: Peer Preflight first receives the translation network&rsquo;s address and a random request ID. After you approve, that network&rsquo;s steps are fetched from its site and run in this browser on your selected model. Your model provider, using your key, receives the field explanation, the language name and the network&rsquo;s public instructions; the translation site receives neither the explanation nor the language name.</p>
+      <details class="words" id="words">
+        <summary>Words used here</summary>
+        <dl>
+          <div><dt>Adaptive help:</dt><dd>Reversible changes to the form after you pause. The pause demo needs it on.</dd></div>
+          <div><dt>form-coach:</dt><dd>The published source of the reversible rules.</dd></div>
+          <div><dt>Data shared:</dt><dd>A record of what this page has sent during this visit: to a peer, or for a translation, to your model provider.</dd></div>
+          <div><dt>Peer:</dt><dd>Another site&rsquo;s agent that this page may ask for a plan or a translation, only after you approve.</dd></div>
+          <div><dt>Peer Preflight:</dt><dd>A peer that checks another network&rsquo;s public address before anything else is sent to it. It runs only after you approve.</dd></div>
+          <div><dt>Translation network (Lingo Bridge):</dt><dd>The peer network that translates a field explanation, only after you approve.</dd></div>
+          <div><dt>Callable pattern:</dt><dd>The coach network address where a form can request a plan.</dd></div>
+        </dl>
+      </details>
+    </section>
+
+    <details id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <summary><h2 id="assistant-heading">Optional AI assistant</h2><span class="assistant-hint">Ask about changes with your own model key</span></summary>
+      <p>The assistant can open help, show an example, fold a section or reorder fields right away. Each change is marked and has an Undo button.</p>
+      <p>Your words and anything the assistant reads from this page go to your selected model provider. If you use the live coach with a key, your model may also explain the pause plan.</p>
+      <p id="assistant-status" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </details>
+
+  </main>
+
+  <div class="status" id="status"><p role="status" aria-atomic="true" id="status-message"></p></div>
+
+  <template id="change-template">
+    <aside class="change-note">
+      <p data-proposal aria-hidden="true" hidden></p>
+      <div data-change-details>
+        <div class="change-heading"><strong>Why this changed</strong><span class="decision"><span class="decision-mark" aria-hidden="true"></span><span data-decision></span></span></div>
+        <p data-reason></p>
+        <p class="change-source" data-source></p>
+        <p class="preview" data-preview hidden></p>
+        <p class="change-trigger" data-trigger hidden></p>
+      </div>
+      <div class="change-actions">
+        <button class="button note-button" type="button" data-action="stop" hidden>Stop</button>
+        <button class="button note-button" type="button" data-action="undo">Undo</button>
+        <button class="button note-button" type="button" data-action="preview">Show original</button>
+        <button class="button text-button" type="button" data-action="why" aria-expanded="false">Why now?</button>
+      </div>
+    </aside>
+  </template>
+
+  <template id="translation-template">
+    <div class="translation-controls">
+      <label>Request translation in <select data-language><option value="">Choose a language</option></select></label>
+      <button class="button note-button" type="button" data-translate>Translate explanation</button>
+      <p class="translation-note">Peer Preflight first checks the translation network&rsquo;s address. After you approve, that network&rsquo;s steps run in this browser on your selected model: your model provider receives this explanation, the language name and the network&rsquo;s public instructions, using your key.</p>
+      <p role="status" data-translation-status></p>
+      <p data-translation-result hidden></p>
+    </div>
+  </template>
+
+  <noscript><p class="shell">Enable JavaScript to try the local demo.</p></noscript>
+</body>
+</html>
