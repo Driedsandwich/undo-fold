@@ -32,7 +32,7 @@ export class AssistantMount {
         : "To use chat, choose a model and add your key in AI model settings. Use a model that can call tools: gpt-5.5 worked here. OpenAI refuses gpt-6-luna and gpt-5.6-luna at their default settings.";
       return engine;
     } catch {
-      status.textContent = "The assistant could not load. The form and its fixed rules still work.";
+      status.textContent = "The assistant could not load. Reload the page to try again. The form and its fixed rules still work.";
       return null;
     }
   }
