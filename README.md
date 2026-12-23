@@ -197,3 +197,7 @@ Hosted pages that share an origin share the browser's origin trust boundary.
 Sources: [Agentic Web organizer tools and MVP profile](https://github.com/cognizant-ai-labs/agentic-web),
 [nsDeploy browser runtime](https://github.com/cognizant-ai-lab/nsdeploy),
 [Neuro SAN HOCON reference](https://github.com/cognizant-ai-lab/neuro-san).
+
+## License
+
+Project code is [Apache-2.0](LICENSE). The agent network runs in the page on the challenge organizer's browser runtime, release 0.2.3, copied unchanged with its [license](runtime/LICENSE.txt). The organizer's scripts and templates are also unchanged copies; their [source](vendor/agentify-website/SOURCE.md) and [license](vendor/agentify-website/LICENSE) are in the same folder.
